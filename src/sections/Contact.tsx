@@ -12,10 +12,9 @@ export default function Contact() {
       aria-labelledby="contact-heading"
     >
       <div className="contact-section">
-        <p className="section-kicker">Contact</p>
         <h2 id="contact-heading">Get in touch</h2>
         <div className="contact-cta">
-          <p>For professional conversations, connect with me on one of these platforms.</p>
+          <p>For professional conversations, find me on your preferred platform.</p>
           <div className="contact-links">
             {socialLinks.map(({ href, label }) => (
               <a key={label} className="button primary" href={href} target="_blank" rel="noopener noreferrer">

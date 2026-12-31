@@ -4,15 +4,16 @@
 
 :root {
   /* Colors - Light Mode */
-  --color-bg-primary: #ffffff;
-  --color-bg-secondary: #f8fafc;
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #64748b;
-  --color-text-tertiary: #94a3b8;
-  --color-border: #e2e8f0;
-  --color-accent: #6366f1;
-  --color-accent-hover: #4f46e5;
-  --color-success: #10b981;
+  --color-bg-primary: #f5f7f3;
+  --color-bg-secondary: #ffffff;
+  --color-text-primary: #14251c;
+  --color-text-secondary: #52635a;
+  --color-text-tertiary: #728178;
+  --color-border: #dce5de;
+  --color-accent: #08734f;
+  --color-accent-hover: #055b3f;
+  --color-on-accent: #ffffff;
+  --color-success: #08734f;
   --color-warning: #f59e0b;
   --color-error: #ef4444;
 
@@ -57,7 +58,9 @@
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-5: 1.25rem;
   --space-6: 1.5rem;
+  --space-7: 1.75rem;
   --space-8: 2rem;
   --space-10: 2.5rem;
   --space-12: 3rem;
@@ -93,28 +96,30 @@
 
 /* Dark Mode */
 body.dark-theme {
-  --color-bg-primary: #0f172a;
-  --color-bg-secondary: #1e293b;
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #cbd5e1;
-  --color-text-tertiary: #94a3b8;
-  --color-border: #334155;
-  --color-accent: #818cf8;
-  --color-accent-hover: #a5b4fc;
+  --color-bg-primary: #10231b;
+  --color-bg-secondary: #183328;
+  --color-text-primary: #f3f8f3;
+  --color-text-secondary: #c5d4c9;
+  --color-text-tertiary: #a4b8aa;
+  --color-border: #294537;
+  --color-accent: #72d49b;
+  --color-accent-hover: #9be7b8;
+  --color-on-accent: #10231b;
 
   color-scheme: dark;
 }
 
 /* Light Mode */
 body.light-theme {
-  --color-bg-primary: #f6f4ee;
-  --color-bg-secondary: #fbfaf6;
-  --color-text-primary: #111827;
-  --color-text-secondary: #475569;
-  --color-text-tertiary: #64748b;
-  --color-border: #d8d4c7;
-  --color-accent: #4f46e5;
-  --color-accent-hover: #4338ca;
+  --color-bg-primary: #f5f7f3;
+  --color-bg-secondary: #ffffff;
+  --color-text-primary: #14251c;
+  --color-text-secondary: #52635a;
+  --color-text-tertiary: #728178;
+  --color-border: #dce5de;
+  --color-accent: #08734f;
+  --color-accent-hover: #055b3f;
+  --color-on-accent: #ffffff;
 
   color-scheme: light;
 }
@@ -291,11 +296,12 @@ pre code {
 /* Button Variants */
 .btn-primary {
   background-color: var(--color-accent);
-  color: white;
+  color: var(--color-on-accent);
 }
 
 .btn-primary:hover {
   background-color: var(--color-accent-hover);
+  color: var(--color-on-accent);
 }
 
 .btn-secondary {

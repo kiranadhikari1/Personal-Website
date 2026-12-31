@@ -16,6 +16,7 @@ export default function About() {
       aria-label="About Me"
     >
       <div className="about-section">
+        <p className="section-kicker">A little about me</p>
         <h2>About Me</h2>
 
         <div className="about-content">
@@ -62,19 +63,21 @@ export default function About() {
             </div>
 
             {/* Experience Timeline */}
-            <div className="mini-timeline">
-              <h3>Experience</h3>
-              <div className="timeline-track">
+            <div className="experience-history">
+              <div className="subsection-heading">
+                <p className="section-kicker">Career</p>
+                <h3>Experience</h3>
+              </div>
+              <div className="experience-list">
                 {experiences.map((exp) => (
-                  <div key={exp.id} className="timeline-point">
-                    <div className="timeline-dot"></div>
-                    <div className="timeline-card">
-                      <div className="company-name">{exp.company}</div>
-                      <div className="position-title">{exp.position}</div>
-                      <span className={`type ${exp.type}`}>{exp.type}</span>
-                      <div className="duration">{exp.duration}</div>
+                  <article key={exp.id} className="experience-row">
+                    <div className="experience-company">{exp.company}</div>
+                    <div className="experience-role">{exp.position}</div>
+                    <div className="experience-meta">
+                      <span className={`experience-type ${exp.type}`}>{exp.type}</span>
+                      <span className="experience-duration">{exp.duration}</span>
                     </div>
-                  </div>
+                  </article>
                 ))}
               </div>
             </div>

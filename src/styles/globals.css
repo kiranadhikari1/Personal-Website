@@ -1,11 +1,11 @@
 :root {
-  --gold: #ffd700;
-  --dark-bg: #121212;
-  --dark-bg-transparent: rgba(18, 18, 18, 0.85);
-  --text-light: #eee;
-  --text-muted: #bbb;
-  --light-bg: #f5f5f5;
-  --dark-text: #121212;
+  --gold: #08734f;
+  --dark-bg: #10231b;
+  --dark-bg-transparent: rgba(16, 35, 27, 0.9);
+  --text-light: #f3f8f3;
+  --text-muted: #a4b8aa;
+  --light-bg: #f5f7f3;
+  --dark-text: #14251c;
 }
 
 /* ───────────────────────────
@@ -18,12 +18,7 @@ html,
   margin: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   scroll-behavior: smooth;
-  background-color: #0f172a;
-  background-image: url('/background.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  background-color: var(--color-bg-primary);
   color: var(--text-light);
 }
 

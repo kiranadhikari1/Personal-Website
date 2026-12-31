@@ -12,6 +12,7 @@ export default function Projects() {
       id="projects"
     >
       <div className="projects-section">
+        <p className="section-kicker">Selected work</p>
         <h2>Featured Projects</h2>
         
         {projects.length > 0 ? (
@@ -55,10 +56,9 @@ export default function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View ${proj.title} on GitHub`}
-                      title="View on GitHub"
+                      title={`Open ${proj.title} on GitHub`}
                     >
                       <FaGithub />
-                      <span>Code</span>
                     </a>
                   )}
                   {proj.live && (
