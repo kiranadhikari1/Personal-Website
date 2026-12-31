@@ -14,61 +14,62 @@
 body,
 html,
 #root {
-  height: 100%;
+  height: auto;
+  min-height: 100%;
   margin: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   scroll-behavior: smooth;
   background-color: var(--color-bg-primary);
-  color: var(--text-light);
+  color: var(--color-text-primary);
 }
 
 body.light-theme {
-  background-color: #f6f4ee;
-  color: #111827;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
 }
 
 body.light-theme .navbar {
-  background-color: rgba(246, 244, 238, 0.9);
+  background-color: color-mix(in srgb, var(--color-bg-primary) 92%, transparent);
   backdrop-filter: blur(10px);
-  color: #111827;
-  border-bottom-color: rgba(15, 23, 42, 0.12);
+  color: var(--color-text-primary);
+  border-bottom-color: var(--color-border);
 }
 
 body.light-theme .nav-button,
 body.light-theme .nav-social-link,
 body.light-theme .nav-logo {
-  color: #111827;
+  color: var(--color-text-primary);
 }
 
 body.light-theme .nav-button:hover,
 body.light-theme .nav-social-link:hover {
-  background-color: rgba(79, 70, 229, 0.08);
-  color: #111827;
+  background-color: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  color: var(--color-text-primary);
 }
 
 body.light-theme .project-card {
-  background-color: rgba(253, 252, 249, 0.92);
-  color: #111827;
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
 }
 
 body.light-theme .tech-list li {
-  background-color: #e8e4d8;
-  color: #334155;
+  background-color: color-mix(in srgb, var(--color-accent) 7%, var(--color-bg-secondary));
+  color: var(--color-text-secondary);
 }
 
 body.light-theme .contact-wrapper {
-  background-color: rgba(253, 252, 249, 0.92);
+  background-color: var(--color-bg-secondary);
 }
 
 body.light-theme .contact-form input,
 body.light-theme .contact-form textarea {
-  background-color: #f8f7f3;
-  color: #111827;
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
 }
 
 body.light-theme .contact-form input:focus,
 body.light-theme .contact-form textarea:focus {
-  background-color: #f3f0e8;
+  background-color: var(--color-bg-primary);
 }
 
 body.light-theme h1,
@@ -104,7 +105,7 @@ body.light-theme .timeline-card,
 body.light-theme .tech-icon-label,
 body.light-theme .email-link,
 body.light-theme .contact-form label {
-  color: #111827;
+  color: var(--color-text-primary);
 }
 
 body.light-theme .landing-title,
@@ -123,11 +124,11 @@ body.light-theme .section-title {
 }
 
 body.light-theme .landing-title {
-  color: #111827;
+  color: var(--color-text-primary);
 }
 
 body.light-theme .landing-subtitle {
-  color: #475569;
+  color: var(--color-text-secondary);
 }
 
 body.light-theme .about-text p,
@@ -139,7 +140,7 @@ body.light-theme .duration,
 body.light-theme .stat-label,
 body.light-theme .tech-icon-label,
 body.light-theme .timeline-card .position-title {
-  color: #334155;
+  color: var(--color-text-secondary);
 }
 
 body.light-theme .nav-button.active,
@@ -147,20 +148,20 @@ body.light-theme .nav-button:hover,
 body.light-theme .nav-social-link:hover,
 body.light-theme .project-links a,
 body.light-theme .email-link {
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 body.light-theme .project-links a:hover,
 body.light-theme .email-link:hover {
-  color: #4338ca;
+  color: var(--color-accent-hover);
 }
 
 body.light-theme .tech-list li {
-  color: #111827;
+  color: var(--color-text-primary);
 }
 
 body.light-theme .social-icons-large a {
-  color: #334155;
+  color: var(--color-text-secondary);
 }
 
 body.light-theme .social-icons-large a:hover {
@@ -715,6 +716,41 @@ body.light-theme .social-icons-large a:hover {
 }
 
 /* Gaming page styles */
+.gaming-page {
+  color: var(--color-text-primary);
+}
+
+.gaming-page h1,
+.gaming-page h2,
+.gaming-page h3,
+.gaming-page .rank,
+.gaming-page .stat-label {
+  color: var(--color-text-primary);
+}
+
+.gaming-page p {
+  color: var(--color-text-secondary);
+}
+
+.gaming-page .stat-card,
+.gaming-page .game-card,
+.gaming-page .achievement-card {
+  background: var(--card-bg);
+  border-color: var(--border-color);
+  color: var(--color-text-primary);
+}
+
+.gaming-page .stat-number,
+.gaming-page .achievement-card h3 {
+  color: var(--color-accent);
+}
+
+.gaming-page .stat-label,
+.gaming-page .game-card p,
+.gaming-page .achievement-card p {
+  color: var(--color-text-secondary);
+}
+
 .gaming-header {
   animation: fadeIn 1s ease-out;
 }
