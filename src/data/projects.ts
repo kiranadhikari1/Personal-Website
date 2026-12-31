@@ -6,7 +6,7 @@ export interface Project {
   live?: string;
   icon?: string;
 }
-const eldenringLogo = '/Personal-Website/eldenRingLogo.png';
+const eldenringLogo = `${import.meta.env.BASE_URL}eldenRingLogo.png`;
 
 export const projects: Project[] = [
   {

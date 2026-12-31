@@ -43,6 +43,7 @@ export default function App() {
 
   return (
     <>
+      <a className="skip-link" href="#home">Skip to content</a>
       <Navbar smoothScroll={smoothScroll} active={active} theme={theme} toggleTheme={toggleTheme} />
       <Landing smoothScroll={smoothScroll} />
       <About />

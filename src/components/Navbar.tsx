@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { socialLinks } from '../data/socialLinks';
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export default function Navbar({ smoothScroll, active, theme, toggleTheme }: Props) {
+  const [menuOpen, setMenuOpen] = useState(false);
   const navItems = [
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About Me' },
@@ -17,24 +19,33 @@ export default function Navbar({ smoothScroll, active, theme, toggleTheme }: Pro
   ];
 
   return (
-    <nav className="navbar" role="navigation" aria-label="Main navigation">
-      <div
+    <nav className="navbar" aria-label="Main navigation">
+      <button
+        type="button"
         className="nav-logo"
-        onClick={() => smoothScroll('home')}
-        tabIndex={0}
-        role="button"
+        onClick={() => { smoothScroll('home'); setMenuOpen(false); }}
         aria-label="Go to Home"
-        onKeyDown={e => e.key === 'Enter' && smoothScroll('home')}
       >
         Kiran Adhikari
-      </div>
+      </button>
 
-      <div className="nav-links">
+      <button
+        type="button"
+        className="menu-toggle"
+        aria-expanded={menuOpen}
+        aria-controls="primary-navigation"
+        aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <span aria-hidden="true">{menuOpen ? 'Close' : 'Menu'}</span>
+      </button>
+
+      <div id="primary-navigation" className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
         {navItems.map(({ id, label }) => (
           <button
             key={id}
             className={`nav-button ${active === id ? 'active' : ''}`}
-            onClick={() => smoothScroll(id)}
+            onClick={() => { smoothScroll(id); setMenuOpen(false); }}
             aria-current={active === id ? 'page' : undefined}
           >
             {label}
@@ -63,6 +74,7 @@ export default function Navbar({ smoothScroll, active, theme, toggleTheme }: Pro
           onClick={toggleTheme}
           aria-label="Toggle theme"
           title="Toggle theme"
+          aria-pressed={theme === 'dark'}
         >
           {theme === 'dark' ? '🌞' : '🌙'}
         </button>

@@ -3,7 +3,7 @@ import { useFadeInOnScroll } from '../hooks/useFadeInOnScroll';
 import { experiences } from '../data/experience';
 import { techStack } from '../data/techStack';
 
-const profilePhoto = '/Personal-Website/background.png';
+const profilePhoto = `${import.meta.env.BASE_URL}pfp.png`;
 
 export default function About() {
   const { ref, isVisible } = useFadeInOnScroll();
@@ -22,7 +22,7 @@ export default function About() {
           {/* Profile Photo */}
           <img
             src={profilePhoto}
-            alt="Kiran Adhikari"
+            alt="Portrait of Kiran Adhikari"
             className="profile-photo"
             loading="lazy"
           />
