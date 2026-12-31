@@ -212,28 +212,6 @@ body.light-theme .social-icons-large a:hover {
   transition: color 0.3s ease;
 }
 
-.nav-button::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--gold);
-  transition: width 0.3s ease;
-}
-
-.nav-button:hover,
-.nav-button:focus {
-  color: var(--gold);
-}
-
-.nav-button:hover::after,
-.nav-button:focus::after,
-.nav-button.active::after {
-  width: 100%;
-}
-
 .nav-socials {
   display: flex;
   align-items: center;
