@@ -8,11 +8,7 @@
   text-align: left;
 }
 
-.about-section > .section-kicker {
-  margin-bottom: var(--space-2);
-}
-
-.about-section > h2 {
+.about-section > h2.section-kicker {
   margin-bottom: var(--space-8);
 }
 
@@ -87,6 +83,14 @@
   font-size: clamp(1.4rem, 2.2vw, 1.8rem);
   font-weight: 600;
   letter-spacing: -0.035em;
+}
+
+.tech-stack h3.section-kicker {
+  margin-bottom: var(--space-4);
+}
+
+.experience-history h3.section-kicker {
+  margin-bottom: var(--space-5);
 }
 
 .subsection-heading .section-kicker {

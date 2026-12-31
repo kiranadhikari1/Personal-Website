@@ -12,7 +12,7 @@ export default function Contact() {
       aria-labelledby="contact-heading"
     >
       <div className="contact-section">
-        <h2 id="contact-heading">Get in touch</h2>
+        <h2 className="section-kicker" id="contact-heading">Get in touch</h2>
         <div className="contact-cta">
           <p>For professional conversations, find me on your preferred platform.</p>
           <div className="contact-links">

@@ -14,17 +14,45 @@ export default function App() {
 
   const [active, setActive] = React.useState('home');
   React.useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>('main, section');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { threshold: 0.6 }
-    );
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+    const sectionIds = ['home', 'about', 'projects', 'contact'];
+    let frame = 0;
+
+    const updateActiveSection = () => {
+      const navbarBottom = document.querySelector<HTMLElement>('.navbar')?.getBoundingClientRect().bottom ?? 0;
+      const activationLine = navbarBottom + 12;
+      let currentSection = sectionIds[0];
+
+      for (const id of sectionIds) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= activationLine) {
+          currentSection = id;
+        }
+      }
+
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        currentSection = 'contact';
+      }
+
+      setActive(currentSection);
+    };
+
+    const scheduleUpdate = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        updateActiveSection();
+      });
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   const [theme, setTheme] = React.useState<'light' | 'dark'>(() => {
