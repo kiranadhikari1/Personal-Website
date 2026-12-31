@@ -4,15 +4,19 @@
 
 :root {
   /* Colors - Light Mode */
-  --color-bg-primary: #f5f7f3;
-  --color-bg-secondary: #ffffff;
+  --color-bg-primary: #edf2ee;
+  --color-bg-secondary: #f8faf8;
   --color-text-primary: #14251c;
-  --color-text-secondary: #52635a;
-  --color-text-tertiary: #728178;
-  --color-border: #dce5de;
+  --color-text-secondary: #46574c;
+  --color-text-tertiary: #627268;
+  --color-border: #d5dfd7;
   --color-accent: #08734f;
   --color-accent-hover: #055b3f;
   --color-on-accent: #ffffff;
+  --accent: #08734f;
+  --text-secondary: #46574c;
+  --card-bg: #f8faf8;
+  --border-color: #d5dfd7;
   --color-success: #08734f;
   --color-warning: #f59e0b;
   --color-error: #ef4444;
@@ -105,21 +109,35 @@ body.dark-theme {
   --color-accent: #72d49b;
   --color-accent-hover: #9be7b8;
   --color-on-accent: #10231b;
+  --accent: #72d49b;
+  --text-secondary: #c5d4c9;
+  --card-bg: #183328;
+  --border-color: #294537;
+  --gold: #72d49b;
+  --text-light: #f3f8f3;
+  --text-muted: #a4b8aa;
 
   color-scheme: dark;
 }
 
 /* Light Mode */
 body.light-theme {
-  --color-bg-primary: #f5f7f3;
-  --color-bg-secondary: #ffffff;
+  --color-bg-primary: #edf2ee;
+  --color-bg-secondary: #f8faf8;
   --color-text-primary: #14251c;
-  --color-text-secondary: #52635a;
-  --color-text-tertiary: #728178;
-  --color-border: #dce5de;
+  --color-text-secondary: #46574c;
+  --color-text-tertiary: #627268;
+  --color-border: #d5dfd7;
   --color-accent: #08734f;
   --color-accent-hover: #055b3f;
   --color-on-accent: #ffffff;
+  --accent: #08734f;
+  --text-secondary: #46574c;
+  --card-bg: #f8faf8;
+  --border-color: #d5dfd7;
+  --gold: #08734f;
+  --text-light: #14251c;
+  --text-muted: #46574c;
 
   color-scheme: light;
 }

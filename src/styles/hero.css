@@ -88,11 +88,13 @@
 .button.primary {
   background: var(--color-accent);
   color: var(--color-on-accent);
+  box-shadow: none;
 }
 
 .button.primary:hover {
   background: var(--color-accent-hover);
   color: var(--color-on-accent);
+  box-shadow: none;
   transform: translateY(-1px);
 }
 
@@ -227,8 +229,8 @@
 .resume-frame {
   display: block;
   width: 100%;
-  height: min(78vh, 1100px);
-  min-height: 620px;
+  height: 1250px;
+  min-height: 0;
   border: 0;
   background: #fff;
 }
@@ -280,8 +282,7 @@
   }
 
   .resume-frame {
-    height: 72vh;
-    min-height: 540px;
+    height: 1000px;
   }
 }
 

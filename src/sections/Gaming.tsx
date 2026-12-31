@@ -136,7 +136,7 @@ export default function Gaming() {
         </div>
       </nav>
 
-      <main className="section-container" style={{ minHeight: '100vh', paddingTop: '120px' }}>
+      <main className="section-container gaming-page" style={{ minHeight: '100vh', paddingTop: '120px' }}>
         {/* Header Section with Profile and Aim Trainer */}
         <div className="gaming-header" style={{ 
           display: 'flex', 
