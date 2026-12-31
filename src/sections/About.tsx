@@ -13,11 +13,10 @@ export default function About() {
       ref={ref}
       className={`section-container fade-in-section ${isVisible ? 'visible' : ''}`}
       id="about" 
-      aria-label="About Me"
+      aria-labelledby="about-heading"
     >
       <div className="about-section">
-        <p className="section-kicker">A little about me</p>
-        <h2>About Me</h2>
+        <h2 className="section-kicker" id="about-heading">A little about me</h2>
 
         <div className="about-content">
           {/* Profile Photo */}
@@ -51,7 +50,7 @@ export default function About() {
           <div className="about-details">
             {/* Tech Stack */}
             <div className="tech-stack">
-              <h3>Tech Stack</h3>
+              <h3 className="section-kicker">Tech stack</h3>
               <div className="tech-icons">
                 {techStack.map((tech) => (
                   <div key={tech.name} className="tech-icon" title={tech.name}>
@@ -64,10 +63,7 @@ export default function About() {
 
             {/* Experience Timeline */}
             <div className="experience-history">
-              <div className="subsection-heading">
-                <p className="section-kicker">Career</p>
-                <h3>Experience</h3>
-              </div>
+              <h3 className="section-kicker">Career</h3>
               <div className="experience-list">
                 {experiences.map((exp) => (
                   <article key={exp.id} className="experience-row">

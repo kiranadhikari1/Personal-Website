@@ -13,6 +13,10 @@
   margin-bottom: var(--space-8);
 }
 
+.projects-section > h2.section-kicker {
+  margin-bottom: var(--space-8);
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

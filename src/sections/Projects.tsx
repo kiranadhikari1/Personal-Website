@@ -10,10 +10,10 @@ export default function Projects() {
       ref={ref}
       className={`section-container fade-in-section ${isVisible ? 'visible' : ''}`}
       id="projects"
+      aria-labelledby="projects-heading"
     >
       <div className="projects-section">
-        <p className="section-kicker">Selected work</p>
-        <h2>Featured Projects</h2>
+        <h2 className="section-kicker" id="projects-heading">Selected work</h2>
         
         {projects.length > 0 ? (
           <div className="project-grid">
