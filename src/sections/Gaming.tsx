@@ -16,7 +16,6 @@ const profileStats = [
   { label: 'Reviews', value: '10' },
   { label: 'On wishlist', value: '2' },
   { label: 'Videos', value: '4' },
-  { label: 'Groups', value: '1' },
 ];
 
 const featuredGames = [
@@ -27,7 +26,7 @@ const featuredGames = [
   { name: 'Dead by Daylight', playtime: '443.3', image: 'dbd.png' },
   { name: "Assassin's Creed Origins", playtime: '41.4', image: 'aco.png' },
   { name: 'Smite', playtime: '2074.6', image: 'smite.png' },
-  { name: 'Deadlock', playtime: '748.2' },
+  { name: 'Deadlock', playtime: '748.2', image: 'deadlock.png' },
 ];
 
 const recentActivity = [
@@ -78,6 +77,7 @@ const competitiveHighlights = [
     game: 'Deadlock',
     rank: 'Oracle',
     description: 'Highest rank achieved',
+    image: 'deadlock.png',
   },
 ];
 
