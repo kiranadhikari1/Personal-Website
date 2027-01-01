@@ -38,7 +38,13 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-5);
-  padding-top: var(--space-3);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid color-mix(in srgb, var(--color-border) 72%, transparent);
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--color-bg-secondary) 76%, transparent);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .about-text p {
@@ -72,8 +78,20 @@
 .tech-stack,
 .experience-history {
   width: 100%;
-  padding-top: var(--space-7, 1.75rem);
-  border-top: 1px solid var(--color-border);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid color-mix(in srgb, var(--color-border) 72%, transparent);
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--color-bg-secondary) 72%, transparent);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
+}
+
+.tech-stack:hover,
+.experience-history:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 28%, var(--color-border));
+  box-shadow: var(--shadow-md), 0 0 28px color-mix(in srgb, var(--color-accent) 7%, transparent);
 }
 
 .tech-stack h3,
@@ -109,15 +127,19 @@
   gap: var(--space-2);
   min-height: 42px;
   padding: 0.45rem 0.75rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid color-mix(in srgb, var(--color-border) 76%, transparent);
   border-radius: var(--radius-full);
-  background: var(--color-bg-secondary);
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  background: color-mix(in srgb, var(--color-bg-secondary) 68%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 .tech-icon:hover {
-  border-color: var(--color-accent);
-  background: color-mix(in srgb, var(--color-accent) 6%, var(--color-bg-secondary));
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--color-accent) 46%, var(--color-border));
+  background: color-mix(in srgb, var(--color-accent) 9%, var(--color-bg-secondary));
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--color-accent) 10%, transparent);
 }
 
 .tech-icon-img {
@@ -136,42 +158,92 @@
 }
 
 .experience-list {
+  position: relative;
   display: grid;
   gap: var(--space-3);
+  padding-left: 1.25rem;
 }
 
-.experience-row {
-  display: grid;
-  grid-template-columns: minmax(145px, 0.7fr) minmax(220px, 1.2fr) minmax(190px, 0.8fr);
-  align-items: center;
-  gap: var(--space-4);
-  min-height: 82px;
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--color-border);
+.experience-list::before {
+  position: absolute;
+  top: 0.8rem;
+  bottom: 0.8rem;
+  left: 0.3rem;
+  width: 1px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-accent) 60%, transparent), color-mix(in srgb, var(--color-border) 50%, transparent));
+  content: '';
+}
+
+.career-item {
+  position: relative;
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--color-border) 72%, transparent);
   border-radius: var(--radius-lg);
-  background: var(--color-bg-secondary);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+  background: color-mix(in srgb, var(--color-bg-secondary) 74%, transparent);
+  box-shadow: var(--shadow-xs);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base), transform var(--transition-base);
 }
 
-.experience-row:hover {
+.career-item::before {
+  position: absolute;
+  top: 1.4rem;
+  left: -1.43rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 2px solid var(--color-bg-primary);
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 16%, transparent);
+  content: '';
+}
+
+.career-item:hover,
+.career-item[open] {
   transform: translateY(-1px);
-  border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-border));
-  box-shadow: var(--shadow-sm);
+  border-color: color-mix(in srgb, var(--color-accent) 42%, var(--color-border));
+  background: color-mix(in srgb, var(--color-bg-secondary) 88%, transparent);
+  box-shadow: var(--shadow-md), 0 0 28px color-mix(in srgb, var(--color-accent) 8%, transparent);
 }
 
-.experience-company {
+.career-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 76px;
+  padding: var(--space-4) var(--space-5);
+  list-style: none;
+  cursor: pointer;
+}
+
+.career-summary::-webkit-details-marker {
+  display: none;
+}
+
+.career-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 0.25rem;
+}
+
+.career-company {
   color: var(--color-text-primary);
   font-weight: var(--font-weight-semibold);
 }
 
-.experience-role {
+.career-role {
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
   line-height: 1.5;
 }
 
-.experience-meta {
+.career-meta {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-3);
@@ -185,7 +257,76 @@
   color: var(--color-accent);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
+  text-transform: capitalize;
   white-space: nowrap;
+}
+
+.experience-type.education {
+  text-transform: capitalize;
+}
+
+.career-chevron {
+  flex: 0 0 auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-left: var(--space-1);
+  border-right: 1.5px solid var(--color-text-tertiary);
+  border-bottom: 1.5px solid var(--color-text-tertiary);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.career-item[open] .career-chevron {
+  transform: rotate(225deg) translate(-2px, -1px);
+  border-color: var(--color-accent);
+}
+
+.career-summary:hover .career-chevron {
+  border-color: var(--color-accent);
+}
+
+.career-summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -3px;
+  border-radius: var(--radius-lg);
+}
+
+.career-content {
+  padding: 0 var(--space-5) var(--space-5);
+  color: var(--color-text-secondary);
+  animation: career-reveal 180ms ease-out;
+}
+
+.career-content p {
+  max-width: 72ch;
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.65;
+}
+
+.career-content ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.career-content li {
+  margin: 0;
+  padding-left: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.career-content li::marker {
+  color: var(--color-accent);
+}
+
+@keyframes career-reveal {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .experience-duration {
@@ -201,13 +342,14 @@
     gap: var(--space-6);
   }
 
-  .experience-row {
-    grid-template-columns: minmax(130px, 0.6fr) minmax(0, 1fr);
+  .career-summary {
+    align-items: flex-start;
   }
 
-  .experience-meta {
-    grid-column: 2;
-    justify-content: flex-start;
+  .career-meta {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-1);
   }
 }
 
@@ -238,17 +380,29 @@
     gap: var(--space-6);
   }
 
-  .experience-row {
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
+  .about-text {
+    padding: var(--space-5);
+  }
+
+  .career-summary {
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
     padding: var(--space-4);
   }
 
-  .experience-meta {
-    grid-column: 1;
+  .career-main {
+    flex: 1 1 calc(100% - 1.5rem);
+  }
+
+  .career-meta {
+    flex-direction: row;
+    align-items: center;
     justify-content: flex-start;
     flex-wrap: wrap;
-    gap: var(--space-2);
+  }
+
+  .career-content {
+    padding: 0 var(--space-4) var(--space-4);
   }
 
   .experience-duration {
