@@ -10,7 +10,10 @@ import { useTheme } from './hooks/useTheme';
 export default function App() {
   const smoothScroll = (id: string) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (el) {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
   };
 
   const [active, setActive] = React.useState('home');

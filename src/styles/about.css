@@ -107,6 +107,159 @@
   margin-bottom: var(--space-4);
 }
 
+.skill-explorer-intro {
+  margin: 0 0 var(--space-5);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.skill-category-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.skill-category-button {
+  min-height: 38px;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--color-border) 76%, transparent);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-bg-primary) 56%, transparent);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.skill-category-button:hover,
+.skill-category-button.active {
+  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+  background: color-mix(in srgb, var(--color-accent) 12%, var(--color-bg-secondary));
+  color: var(--color-text-primary);
+}
+
+.skill-category-button.active {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 14%, transparent);
+}
+
+.skill-category-button:focus-visible,
+.skill-option:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.skill-explorer-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(250px, 0.9fr);
+  align-items: stretch;
+  gap: var(--space-4);
+}
+
+.skill-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.skill-option {
+  justify-content: flex-start;
+  gap: var(--space-3);
+  min-height: 50px;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--color-border) 76%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-bg-secondary) 66%, transparent);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-align: left;
+  white-space: normal;
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.skill-option:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--color-accent) 38%, var(--color-border));
+  color: var(--color-text-primary);
+}
+
+.skill-option.active {
+  border-color: color-mix(in srgb, var(--color-accent) 54%, var(--color-border));
+  background: color-mix(in srgb, var(--color-accent) 11%, var(--color-bg-secondary));
+  color: var(--color-text-primary);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--color-accent) 9%, transparent);
+}
+
+.skill-option-mark {
+  display: grid;
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 18%, var(--color-border));
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--color-accent) 8%, var(--color-bg-primary));
+  color: var(--color-accent);
+  font-size: 0.68rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.03em;
+}
+
+.skill-evidence {
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 20%, var(--color-border));
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--color-accent) 9%, transparent), transparent 55%),
+    color-mix(in srgb, var(--color-bg-primary) 72%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 9%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.skill-evidence-kicker {
+  margin: 0 0 var(--space-2);
+  color: var(--color-accent);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.skill-evidence h4 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xl);
+  letter-spacing: -0.03em;
+}
+
+.skill-evidence-summary {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.65;
+}
+
+.skill-evidence-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.skill-evidence-tag {
+  padding: 0.3rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--color-border) 76%, transparent);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-bg-secondary) 66%, transparent);
+  color: var(--color-text-tertiary);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
 .experience-history h3.section-kicker {
   margin-bottom: var(--space-5);
 }
@@ -351,6 +504,10 @@
     align-items: flex-end;
     gap: var(--space-1);
   }
+
+  .skill-explorer-content {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 680px) {
@@ -403,6 +560,15 @@
 
   .career-content {
     padding: 0 var(--space-4) var(--space-4);
+  }
+
+  .skill-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skill-option {
+    gap: var(--space-2);
+    padding-inline: 0.55rem;
   }
 
   .experience-duration {

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { socialLinks } from '../data/socialLinks';
 import ThemeToggle from './ThemeToggle';
 
@@ -11,6 +11,36 @@ interface Props {
 
 export default function Navbar({ smoothScroll, active, theme, toggleTheme }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isCompact, setIsCompact] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    let frame = 0;
+
+    const updateScrollState = () => {
+      frame = 0;
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollableHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollableHeight) * 100)) : 0;
+      setScrollProgress(Math.round(progress * 10) / 10);
+      setIsCompact(window.scrollY > 72);
+    };
+
+    const scheduleUpdate = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(updateScrollState);
+    };
+
+    updateScrollState();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   const navItems = [
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About Me' },
@@ -19,7 +49,7 @@ export default function Navbar({ smoothScroll, active, theme, toggleTheme }: Pro
   ];
 
   return (
-    <nav className="navbar" aria-label="Main navigation">
+    <nav className={`navbar ${isCompact ? 'is-compact' : ''}`} aria-label="Main navigation">
       <button
         type="button"
         className="nav-logo"
@@ -46,7 +76,7 @@ export default function Navbar({ smoothScroll, active, theme, toggleTheme }: Pro
             key={id}
             className={`nav-button ${active === id ? 'active' : ''}`}
             onClick={() => { smoothScroll(id); setMenuOpen(false); }}
-            aria-current={active === id ? 'page' : undefined}
+            aria-current={active === id ? 'location' : undefined}
           >
             {label}
           </button>
@@ -70,6 +100,17 @@ export default function Navbar({ smoothScroll, active, theme, toggleTheme }: Pro
           </a>
         ))}
         <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
+      </div>
+      <div
+        className="scroll-progress"
+        role="progressbar"
+        aria-label="Page scroll progress"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(scrollProgress)}
+        aria-valuetext={`${Math.round(scrollProgress)}% of page scrolled`}
+      >
+        <span className="scroll-progress-bar" style={{ transform: `scaleX(${scrollProgress / 100})` }} />
       </div>
     </nav>
   );
