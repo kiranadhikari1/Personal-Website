@@ -20,14 +20,14 @@ const profileStats = [
 ];
 
 const featuredGames = [
-  { name: 'Smite', image: 'smite.png' },
-  { name: 'Dead by Daylight', image: 'dbd.png' },
-  { name: 'ARK: Survival Evolved', image: 'ark.png' },
-  { name: 'Terraria', image: 'terraria.png' },
-  { name: 'Assassin’s Creed Origins', image: 'aco.png' },
-  { name: 'Cyberpunk 2077', image: 'cyberpunk.png' },
-  { name: 'Star Wars: The Old Republic', mark: 'SWTOR' },
-  { name: 'Elden Ring', image: 'eldenring.png' },
+  { name: 'Elden Ring', playtime: '117.2', image: 'eldenring.png' },
+  { name: 'Terraria', playtime: '355.8', image: 'terraria.png' },
+  { name: 'Cyberpunk 2077', playtime: '34.6', image: 'cyberpunk.png' },
+  { name: 'ARK: Survival Evolved', playtime: '1352.6', image: 'ark.png' },
+  { name: 'Dead by Daylight', playtime: '443.3', image: 'dbd.png' },
+  { name: "Assassin's Creed Origins", playtime: '41.4', image: 'aco.png' },
+  { name: 'Smite', playtime: '2074.6', image: 'smite.png' },
+  { name: 'Deadlock', playtime: '748.2' },
 ];
 
 const recentActivity = [
@@ -47,6 +47,11 @@ const recentActivity = [
     playtime: '29 hrs',
     lastPlayed: 'Dec 24',
     achievements: { unlocked: 5, total: 94 },
+  },
+  {
+    name: 'Deadlock',
+    playtime: '748.2 hrs',
+    lastPlayed: 'Nov 7',
   },
 ];
 
@@ -68,6 +73,11 @@ const competitiveHighlights = [
     rank: 'Grandmaster 1',
     description: 'Highest rank achieved',
     image: 'marvelrivals.png',
+  },
+  {
+    game: 'Deadlock',
+    rank: 'Oracle',
+    description: 'Highest rank achieved',
   },
 ];
 
@@ -166,10 +176,8 @@ export default function Gaming() {
         <section className="gaming-panel steam-stats" aria-labelledby="steam-stats-heading">
           <div className="gaming-section-heading">
             <div>
-              <p className="gaming-eyebrow">Steam snapshot</p>
-              <h2 id="steam-stats-heading">Profile stats</h2>
+              <h2 id="steam-stats-heading">Steam snapshot</h2>
             </div>
-            <span className="gaming-snapshot-note">Manually refreshed from your Steam profile</span>
           </div>
           <div className="stats-grid">
             {profileStats.map(({ label, value }) => (
@@ -184,7 +192,6 @@ export default function Gaming() {
         <section className="gaming-panel favorite-games" aria-labelledby="featured-games-heading">
           <div className="gaming-section-heading">
             <div>
-              <p className="gaming-eyebrow">From the profile showcase</p>
               <h2 id="featured-games-heading">Featured games</h2>
             </div>
           </div>
@@ -194,9 +201,10 @@ export default function Gaming() {
                 {game.image ? (
                   <img src={asset(game.image)} alt="" className="game-image" loading="lazy" />
                 ) : (
-                  <div className="game-art-placeholder" aria-hidden="true">{game.mark}</div>
+                  <div className="game-art-placeholder is-empty" aria-hidden="true" />
                 )}
                 <h3>{game.name}</h3>
+                <p className="game-playtime">{game.playtime} hrs</p>
               </article>
             ))}
           </div>
@@ -257,12 +265,16 @@ export default function Gaming() {
           <div className="achievements-grid">
             {competitiveHighlights.map((achievement) => (
               <article key={achievement.game} className="achievement-card">
-                <img
-                  src={asset(achievement.image)}
-                  alt=""
-                  className="achievement-image"
-                  loading="lazy"
-                />
+                {achievement.image ? (
+                  <img
+                    src={asset(achievement.image)}
+                    alt=""
+                    className="achievement-image"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="achievement-art-placeholder" aria-hidden="true" />
+                )}
                 <div className="achievement-info">
                   <h3>{achievement.game}</h3>
                   <div className="rank">{achievement.rank}</div>
