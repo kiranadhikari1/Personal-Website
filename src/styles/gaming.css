@@ -1,0 +1,456 @@
+.section-container.gaming-page {
+  width: min(100% - 2rem, 1280px);
+  max-width: none;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+  color: var(--color-text-primary);
+  text-align: left;
+}
+
+.gaming-page h1,
+.gaming-page h2,
+.gaming-page h3,
+.gaming-page p {
+  text-shadow: none;
+}
+
+.gaming-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  margin-bottom: var(--space-8);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid color-mix(in srgb, var(--color-border) 78%, transparent);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 42%),
+    color-mix(in srgb, var(--color-bg-secondary) 76%, transparent);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.gaming-profile-identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  min-width: 0;
+}
+
+.gaming-profile-photo {
+  flex: 0 0 auto;
+  width: clamp(96px, 12vw, 148px);
+  height: clamp(96px, 12vw, 148px);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+  border-radius: 1.4rem;
+  object-fit: cover;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.gaming-profile-photo:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg), 0 0 24px color-mix(in srgb, var(--color-accent) 14%, transparent);
+}
+
+.gaming-profile-copy {
+  min-width: 0;
+}
+
+.gaming-eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--color-accent) !important;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.gaming-profile-copy h1 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+}
+
+.gaming-profile-summary {
+  margin: var(--space-3) 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.gaming-profile-summary span {
+  padding: 0 0.3rem;
+  color: var(--color-text-tertiary);
+}
+
+.gaming-profile-link,
+.steam-activity-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.gaming-profile-link:hover,
+.steam-activity-link:hover {
+  color: var(--color-accent-hover);
+}
+
+.aim-trainer-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.gaming-panel {
+  margin-bottom: var(--space-8);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid color-mix(in srgb, var(--color-border) 78%, transparent);
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--color-bg-secondary) 68%, transparent);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
+}
+
+.gaming-panel:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 24%, var(--color-border));
+  box-shadow: var(--shadow-md), 0 0 30px color-mix(in srgb, var(--color-accent) 5%, transparent);
+}
+
+.gaming-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.gaming-section-heading h2 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  letter-spacing: -0.045em;
+}
+
+.gaming-snapshot-note {
+  padding-bottom: 0.15rem;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+  text-align: right;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: var(--space-3);
+}
+
+.gaming-page .stat-card {
+  min-width: 0;
+  padding: var(--space-4) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--color-border) 76%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-bg-primary) 52%, transparent);
+  text-align: left;
+  backdrop-filter: blur(10px);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.gaming-page .stat-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--color-accent) 34%, var(--color-border));
+  background: color-mix(in srgb, var(--color-accent) 5%, var(--color-bg-secondary));
+  box-shadow: var(--shadow-sm);
+}
+
+.gaming-page .stat-number {
+  margin-bottom: 0.2rem;
+  color: var(--color-text-primary);
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+
+.gaming-page .stat-label {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  text-transform: none;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.gaming-page .game-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-border) 76%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-bg-primary) 48%, transparent);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.gaming-page .game-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-border));
+  background: color-mix(in srgb, var(--color-accent) 5%, var(--color-bg-secondary));
+  box-shadow: var(--shadow-md);
+}
+
+.game-image,
+.game-art-placeholder {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  object-fit: cover;
+  background: color-mix(in srgb, var(--color-accent) 12%, var(--color-bg-primary));
+}
+
+.game-art-placeholder {
+  color: var(--color-accent);
+  font-size: clamp(1rem, 2vw, 1.6rem);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+}
+
+.gaming-page .game-card h3 {
+  margin: 0;
+  padding: var(--space-3);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+}
+
+.activity-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.activity-card {
+  padding: var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--color-border) 76%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-bg-primary) 48%, transparent);
+}
+
+.activity-game-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.activity-game-mark {
+  display: grid;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 25%, var(--color-border));
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-accent) 10%, var(--color-bg-secondary));
+  color: var(--color-accent);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.activity-game-title {
+  min-width: 0;
+}
+
+.activity-game-title h3 {
+  margin: 0 0 0.2rem;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+}
+
+.activity-game-title p {
+  margin: 0;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+.activity-playtime {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.activity-playtime span {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+}
+
+.game-achievements {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-bg-secondary) 70%, transparent);
+}
+
+.achievement-count {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.achievement-count span:last-child {
+  color: var(--color-accent);
+}
+
+.achievement-progress {
+  height: 0.42rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-primary);
+}
+
+.achievement-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover));
+}
+
+.steam-activity-link {
+  margin-top: var(--space-4);
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.gaming-page .achievement-card {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--color-border) 76%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-bg-primary) 48%, transparent);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.gaming-page .achievement-card::before {
+  display: none;
+}
+
+.gaming-page .achievement-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-border));
+  box-shadow: var(--shadow-md);
+}
+
+.achievement-image {
+  display: block;
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.achievement-info {
+  padding: var(--space-4);
+}
+
+.gaming-page .achievement-info h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+}
+
+.gaming-page .achievement-info .rank {
+  margin-bottom: var(--space-1);
+  color: var(--color-accent);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.gaming-page .achievement-info p {
+  margin: 0;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+@media (max-width: 980px) {
+  .gaming-header {
+    grid-template-columns: 1fr;
+  }
+
+  .aim-trainer-wrap {
+    justify-content: flex-start;
+  }
+
+  .games-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .gaming-profile-identity {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gaming-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .gaming-snapshot-note {
+    text-align: left;
+  }
+
+  .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .section-container.gaming-page {
+    width: min(100% - 1rem, 1280px);
+  }
+
+  .gaming-header,
+  .gaming-panel {
+    padding: var(--space-4);
+  }
+
+  .activity-game-heading {
+    flex-wrap: wrap;
+  }
+
+  .activity-playtime {
+    align-items: flex-start;
+    margin-left: 3.5rem;
+  }
+}
