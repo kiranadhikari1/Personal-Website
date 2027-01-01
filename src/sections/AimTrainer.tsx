@@ -123,9 +123,9 @@ function AimTrainer() {
   
   return (
     <div style={{
-      border: '3px solid #ffd700',
+      border: '1px solid var(--color-border)',
       borderRadius: '10px',
-      background: 'linear-gradient(45deg, #1a1a2e, #16213e)',
+      background: 'var(--color-bg-secondary)',
       width: '320px',
       height: '300px',
       position: 'relative',
@@ -179,7 +179,7 @@ function AimTrainer() {
             left: '0',
             right: '0',
             height: '1px',
-            background: 'white',
+            background: 'var(--color-text-primary)',
             transform: 'translateY(-50%)'
           }} />
           <div style={{
@@ -188,7 +188,7 @@ function AimTrainer() {
             top: '0',
             bottom: '0',
             width: '1px',
-            background: 'white',
+            background: 'var(--color-text-primary)',
             transform: 'translateX(-50%)'
           }} />
         </div>
@@ -201,18 +201,19 @@ function AimTrainer() {
         left: '0',
         right: '0',
         height: '40px',
-        background: 'rgba(0,0,0,0.8)',
+        background: 'color-mix(in srgb, var(--color-bg-secondary) 94%, transparent)',
+        borderTop: '1px solid var(--color-border)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         padding: '0 10px',
         fontSize: '12px',
-        color: 'white'
+        color: 'var(--color-text-primary)'
       }}>
-        <div>Score: <span style={{ color: '#ffd700' }}>{score}</span></div>
+        <div>Score: <span style={{ color: 'var(--color-accent)' }}>{score}</span></div>
         <div>Time: <span style={{ color: timeLeft <= 10 ? '#ff4757' : '#2ed573' }}>{timeLeft}s</span></div>
         <div>Accuracy: <span style={{ color: accuracy >= 70 ? '#2ed573' : accuracy >= 50 ? '#ffa502' : '#ff4757' }}>{accuracy}%</span></div>
-        <div>Best: <span style={{ color: '#ffd700' }}>{highScore}</span></div>
+        <div>Best: <span style={{ color: 'var(--color-accent)' }}>{highScore}</span></div>
       </div>
       
       {/* Game Over Screen */}
@@ -222,23 +223,24 @@ function AimTrainer() {
           top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
-          background: 'rgba(0,0,0,0.9)',
-          color: 'white',
+          background: 'var(--color-bg-secondary)',
+          color: 'var(--color-text-primary)',
           padding: '20px',
           borderRadius: '10px',
           textAlign: 'center',
-          border: '2px solid #ffd700',
+          border: '1px solid var(--color-border)',
+          boxShadow: 'var(--shadow-lg)',
           zIndex: 20
         }}>
-          <h3 style={{ margin: '0 0 10px 0', color: '#ffd700' }}>Time's Up!</h3>
+          <h3 style={{ margin: '0 0 10px 0', color: 'var(--color-text-primary)' }}>Time's Up!</h3>
           <p style={{ margin: '5px 0', fontSize: '14px' }}>Final Score: {score}</p>
           <p style={{ margin: '5px 0', fontSize: '12px' }}>Accuracy: {accuracy}%</p>
           <p style={{ margin: '5px 0', fontSize: '12px' }}>Shots: {totalShots}</p>
           <button 
             onClick={startGame}
             style={{
-              background: '#ffd700',
-              color: 'black',
+              background: 'var(--color-accent)',
+              color: 'var(--color-on-accent)',
               border: 'none',
               padding: '8px 16px',
               borderRadius: '5px',
@@ -259,22 +261,23 @@ function AimTrainer() {
           top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
-          background: 'rgba(0,0,0,0.9)',
-          color: 'white',
+          background: 'var(--color-bg-secondary)',
+          color: 'var(--color-text-primary)',
           padding: '20px',
           borderRadius: '10px',
           textAlign: 'center',
-          border: '2px solid #ffd700',
+          border: '1px solid var(--color-border)',
+          boxShadow: 'var(--shadow-lg)',
           zIndex: 20
         }}>
-          <h3 style={{ margin: '0 0 10px 0', color: '#ffd700' }}>Aim Trainer</h3>
+          <h3 style={{ margin: '0 0 10px 0', color: 'var(--color-text-primary)' }}>Aim Trainer</h3>
           <p style={{ margin: '0 0 15px 0', fontSize: '12px' }}>Click the red orbs as fast as you can!</p>
           <p style={{ margin: '0 0 15px 0', fontSize: '10px' }}>60 seconds • Go for accuracy!</p>
           <button 
             onClick={startGame}
             style={{
-              background: '#ffd700',
-              color: 'black',
+              background: 'var(--color-accent)',
+              color: 'var(--color-on-accent)',
               border: 'none',
               padding: '8px 16px',
               borderRadius: '5px',

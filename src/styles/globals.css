@@ -165,7 +165,7 @@ body.light-theme .social-icons-large a {
 }
 
 body.light-theme .social-icons-large a:hover {
-  color: white;
+  color: var(--color-accent-hover);
 }
 
 /* ───────────────────────────
