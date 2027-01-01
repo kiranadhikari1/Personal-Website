@@ -283,6 +283,10 @@ body.dark-theme .navbar {
     gap: var(--space-2);
   }
 
+  .nav-social-link {
+    display: none;
+  }
+
   .menu-toggle {
     display: inline-flex;
     margin-left: auto;
@@ -327,11 +331,12 @@ body.dark-theme .navbar {
     gap: 0;
   }
 
-  .nav-social-link {
-    display: none;
+  .theme-toggle {
+    gap: 0.35rem;
+    padding-inline: 0.5rem;
   }
 
-  .nav-social-link {
-    padding: var(--space-1);
+  .theme-toggle-label {
+    display: none;
   }
 }

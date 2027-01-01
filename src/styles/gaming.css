@@ -462,7 +462,7 @@
   }
 
   .achievements-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -483,5 +483,9 @@
   .activity-playtime {
     align-items: flex-start;
     margin-left: 3.5rem;
+  }
+
+  .achievements-grid {
+    grid-template-columns: 1fr;
   }
 }

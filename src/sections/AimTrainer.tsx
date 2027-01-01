@@ -17,6 +17,7 @@ function AimTrainer() {
   const timerRef = React.useRef<number | undefined>(undefined);
   const spawnRef = React.useRef<number | undefined>(undefined);
   const gameStateRef = React.useRef(gameState);
+  const gameAreaRef = React.useRef<HTMLDivElement | null>(null);
   
   React.useEffect(() => {
     gameStateRef.current = gameState;
@@ -70,7 +71,7 @@ function AimTrainer() {
     
     const newTarget = {
       id: Date.now() + Math.random(),
-      x: Math.random() * (GAME_WIDTH - TARGET_SIZE),
+      x: Math.random() * (Math.max(TARGET_SIZE, gameAreaRef.current?.clientWidth ?? GAME_WIDTH) - TARGET_SIZE),
       y: Math.random() * (GAME_HEIGHT - TARGET_SIZE),
       spawnTime: Date.now()
     };
@@ -122,11 +123,11 @@ function AimTrainer() {
   }, []);
   
   return (
-    <div style={{
+    <div ref={gameAreaRef} style={{
       border: '1px solid var(--color-border)',
       borderRadius: '10px',
       background: 'var(--color-bg-secondary)',
-      width: '320px',
+      width: 'min(100%, 320px)',
       height: '300px',
       position: 'relative',
       overflow: 'hidden',
