@@ -66,14 +66,29 @@ export default function About() {
               <h3 className="section-kicker">Career</h3>
               <div className="experience-list">
                 {experiences.map((exp) => (
-                  <article key={exp.id} className="experience-row">
-                    <div className="experience-company">{exp.company}</div>
-                    <div className="experience-role">{exp.position}</div>
-                    <div className="experience-meta">
-                      <span className={`experience-type ${exp.type}`}>{exp.type}</span>
-                      <span className="experience-duration">{exp.duration}</span>
+                  <details key={exp.id} className="career-item">
+                    <summary className="career-summary">
+                      <span className="career-main">
+                        <span className="career-company">{exp.company}</span>
+                        <span className="career-role">{exp.position}</span>
+                      </span>
+                      <span className="career-meta">
+                        <span className={`experience-type ${exp.type}`}>{exp.type}</span>
+                        <span className="experience-duration">{exp.duration}</span>
+                      </span>
+                      <span className="career-chevron" aria-hidden="true" />
+                    </summary>
+                    <div className="career-content">
+                      <p>{exp.summary}</p>
+                      {exp.achievements.length > 0 && (
+                        <ul>
+                          {exp.achievements.map((achievement) => (
+                            <li key={achievement}>{achievement}</li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
-                  </article>
+                  </details>
                 ))}
               </div>
             </div>
