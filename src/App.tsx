@@ -5,6 +5,7 @@ import Projects from './sections/Projects';
 import Contact from './sections/Contact';
 import Social from './sections/Social';
 import About from './sections/About';
+import { useTheme } from './hooks/useTheme';
 
 export default function App() {
   const smoothScroll = (id: string) => {
@@ -55,19 +56,7 @@ export default function App() {
     };
   }, []);
 
-  const [theme, setTheme] = React.useState<'light' | 'dark'>(() => {
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    return 'light';
-  });
-
-  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-
-  React.useEffect(() => {
-    document.body.classList.toggle('dark-theme', theme === 'dark');
-    document.body.classList.toggle('light-theme', theme === 'light');
-  }, [theme]);
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <>

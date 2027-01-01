@@ -4,20 +4,27 @@
 
 :root {
   /* Colors - Light Mode */
-  --color-bg-primary: #edf2ee;
-  --color-bg-secondary: #f8faf8;
-  --color-text-primary: #14251c;
-  --color-text-secondary: #46574c;
-  --color-text-tertiary: #627268;
-  --color-border: #d5dfd7;
-  --color-accent: #08734f;
-  --color-accent-hover: #055b3f;
+  --color-bg-primary: #f4f2ed;
+  --color-bg-secondary: #fcfbf8;
+  --color-text-primary: #20262d;
+  --color-text-secondary: #525d68;
+  --color-text-tertiary: #75808a;
+  --color-border: #deded9;
+  --color-accent: #536f8b;
+  --color-accent-hover: #40596f;
   --color-on-accent: #ffffff;
-  --accent: #08734f;
-  --text-secondary: #46574c;
-  --card-bg: #f8faf8;
-  --border-color: #d5dfd7;
-  --color-success: #08734f;
+  --accent: #536f8b;
+  --text-secondary: #525d68;
+  --card-bg: #fcfbf8;
+  --border-color: #deded9;
+  --gold: #536f8b;
+  --dark-bg: #20262d;
+  --dark-bg-transparent: rgba(252, 251, 248, 0.92);
+  --text-light: #20262d;
+  --text-muted: #75808a;
+  --light-bg: #f4f2ed;
+  --dark-text: #20262d;
+  --color-success: #536f8b;
   --color-warning: #f59e0b;
   --color-error: #ef4444;
 
@@ -100,44 +107,59 @@
 
 /* Dark Mode */
 body.dark-theme {
-  --color-bg-primary: #10231b;
-  --color-bg-secondary: #183328;
-  --color-text-primary: #f3f8f3;
-  --color-text-secondary: #c5d4c9;
-  --color-text-tertiary: #a4b8aa;
-  --color-border: #294537;
-  --color-accent: #72d49b;
-  --color-accent-hover: #9be7b8;
-  --color-on-accent: #10231b;
-  --accent: #72d49b;
-  --text-secondary: #c5d4c9;
-  --card-bg: #183328;
-  --border-color: #294537;
-  --gold: #72d49b;
-  --text-light: #f3f8f3;
-  --text-muted: #a4b8aa;
+  --color-bg-primary: #171a1f;
+  --color-bg-secondary: #22272e;
+  --color-text-primary: #f1f3f5;
+  --color-text-secondary: #b9c0c8;
+  --color-text-tertiary: #8e98a3;
+  --color-border: #343b45;
+  --color-accent: #8ea9c3;
+  --color-accent-hover: #abc2d8;
+  --color-on-accent: #171a1f;
+  --accent: #8ea9c3;
+  --text-secondary: #b9c0c8;
+  --card-bg: #22272e;
+  --border-color: #343b45;
+  --gold: #8ea9c3;
+  --dark-bg: #171a1f;
+  --dark-bg-transparent: rgba(34, 39, 46, 0.92);
+  --text-light: #f1f3f5;
+  --text-muted: #8e98a3;
+  --light-bg: #22272e;
+  --dark-text: #f1f3f5;
+  --color-success: #8ea9c3;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.34);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.4);
 
   color-scheme: dark;
 }
 
 /* Light Mode */
 body.light-theme {
-  --color-bg-primary: #edf2ee;
-  --color-bg-secondary: #f8faf8;
-  --color-text-primary: #14251c;
-  --color-text-secondary: #46574c;
-  --color-text-tertiary: #627268;
-  --color-border: #d5dfd7;
-  --color-accent: #08734f;
-  --color-accent-hover: #055b3f;
+  --color-bg-primary: #f4f2ed;
+  --color-bg-secondary: #fcfbf8;
+  --color-text-primary: #20262d;
+  --color-text-secondary: #525d68;
+  --color-text-tertiary: #75808a;
+  --color-border: #deded9;
+  --color-accent: #536f8b;
+  --color-accent-hover: #40596f;
   --color-on-accent: #ffffff;
-  --accent: #08734f;
-  --text-secondary: #46574c;
-  --card-bg: #f8faf8;
-  --border-color: #d5dfd7;
-  --gold: #08734f;
-  --text-light: #14251c;
-  --text-muted: #46574c;
+  --accent: #536f8b;
+  --text-secondary: #525d68;
+  --card-bg: #fcfbf8;
+  --border-color: #deded9;
+  --gold: #536f8b;
+  --dark-bg: #20262d;
+  --dark-bg-transparent: rgba(252, 251, 248, 0.92);
+  --text-light: #20262d;
+  --text-muted: #75808a;
+  --light-bg: #f4f2ed;
+  --dark-text: #20262d;
+  --color-success: #536f8b;
 
   color-scheme: light;
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { socialLinks } from '../data/socialLinks';
+import ThemeToggle from './ThemeToggle';
 
 interface Props {
   smoothScroll: (id: string) => void;
@@ -68,15 +69,7 @@ export default function Navbar({ smoothScroll, active, theme, toggleTheme }: Pro
             </svg>
           </a>
         ))}
-        <button
-          className="theme-toggle nav-button"
-          onClick={toggleTheme}
-          aria-label="Toggle theme"
-          title="Toggle theme"
-          aria-pressed={theme === 'dark'}
-        >
-          {theme === 'dark' ? '🌞' : '🌙'}
-        </button>
+        <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
       </div>
     </nav>
   );

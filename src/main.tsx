@@ -13,6 +13,7 @@ import './styles/hero.css';
 import './styles/about.css';
 import './styles/projects.css';
 import './styles/contact.css';
+import './styles/theme-transitions.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

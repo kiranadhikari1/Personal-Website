@@ -1,6 +1,8 @@
 import React from 'react';
 import AimTrainer from './AimTrainer'; // Import the separate AimTrainer component
 import { socialLinks } from '../data/socialLinks';
+import ThemeToggle from '../components/ThemeToggle';
+import { useTheme } from '../hooks/useTheme';
 
 export default function Gaming() {
   const navItems = [
@@ -11,19 +13,7 @@ export default function Gaming() {
     { id: 'social', label: 'Social' },
   ];
 
-  const [theme, setTheme] = React.useState<'light' | 'dark'>(() => {
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    return 'dark';
-  });
-
-  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-
-  React.useEffect(() => {
-    document.body.classList.toggle('dark-theme', theme === 'dark');
-    document.body.classList.toggle('light-theme', theme === 'light');
-  }, [theme]);
+  const { theme, toggleTheme } = useTheme();
 
   const goHome = (id?: string) => {
     window.location.hash = '#/';
@@ -125,14 +115,7 @@ export default function Gaming() {
               </svg>
             </a>
           ))}
-          <button
-            className="theme-toggle nav-button"
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            title="Toggle theme"
-          >
-            {theme === 'dark' ? '🌞' : '🌙'}
-          </button>
+          <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
         </div>
       </nav>
 
