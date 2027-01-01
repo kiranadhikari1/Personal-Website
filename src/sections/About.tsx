@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useFadeInOnScroll } from '../hooks/useFadeInOnScroll';
 import { experiences } from '../data/experience';
-import { techStack } from '../data/techStack';
+import SkillExplorer from '../components/SkillExplorer';
 
 const profilePhoto = `${import.meta.env.BASE_URL}pfp.png`;
 
@@ -51,14 +51,8 @@ export default function About() {
             {/* Tech Stack */}
             <div className="tech-stack">
               <h3 className="section-kicker">Tech stack</h3>
-              <div className="tech-icons">
-                {techStack.map((tech) => (
-                  <div key={tech.name} className="tech-icon" title={tech.name}>
-                    <span className="tech-icon-img">{tech.icon}</span>
-                    <span className="tech-icon-label">{tech.name}</span>
-                  </div>
-                ))}
-              </div>
+              <p className="skill-explorer-intro">Explore the technologies through the projects and product work where I’ve used them.</p>
+              <SkillExplorer />
             </div>
 
             {/* Experience Timeline */}

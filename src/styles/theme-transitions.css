@@ -28,6 +28,10 @@ body,
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+.navbar {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity, min-height, padding;
+}
+
 @media (prefers-reduced-motion: reduce) {
   body,
   .navbar,
@@ -54,6 +58,10 @@ body,
   .resume-header,
   .resume-page .resume-section,
   .resume-viewer {
+    transition-duration: 0.01ms;
+  }
+
+  .scroll-progress-bar {
     transition-duration: 0.01ms;
   }
 }
